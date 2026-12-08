@@ -1,0 +1,104 @@
+:root{
+  --papper:#FBF6EC; --himlen:#EAF2F6; --mark:#DCE6CF;
+  --bläck:#2C2A26; --dämpad:#5C6B62; --guld:#E8B94A; --saffran:#D08A3A;
+  --blå:#3E6E8E; --grön:#4F7A45;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{
+  background:var(--papper); color:var(--bläck);
+  font:18px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  overscroll-behavior:none; -webkit-text-size-adjust:100%;
+  touch-action:manipulation;
+}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+#app{height:100%;display:flex;flex-direction:column}
+
+/* ---------- start ---------- */
+#startskarm{
+  flex:1; overflow:auto; display:flex; flex-direction:column; align-items:center;
+  justify-content:center; gap:12px; padding:24px max(20px,env(safe-area-inset-right)) 28px max(88px,env(safe-area-inset-left));
+  text-align:center;
+}
+#startskarm h1{font-size:clamp(26px,5vw,40px);margin:0;letter-spacing:.3px}
+.ingress{max-width:34em;margin:0;color:var(--dämpad)}
+.sa-spelar{list-style:none;padding:0;margin:4px 0;max-width:32em;text-align:left;color:var(--dämpad);font-size:16px}
+.sa-spelar li{margin:3px 0}
+.sa-spelar b{color:var(--bläck)}
+.play{
+  min-height:64px;min-width:200px;margin-top:6px;padding:0 40px;border:0;border-radius:999px;
+  background:var(--saffran);color:#fff;font-size:24px;font-weight:800;
+  box-shadow:0 6px 0 #A9662A;
+}
+.play:active{transform:translateY(3px);box-shadow:0 3px 0 #A9662A}
+.kort{font-size:15px;color:var(--dämpad);max-width:34em;margin:4px 0 0}
+.lgr22{max-width:34em;text-align:left;font-size:15px;color:var(--dämpad);margin-top:6px}
+.lgr22 summary{font-weight:700;color:var(--bläck);cursor:pointer;min-height:44px;display:flex;align-items:center}
+.lgr22 p{margin:6px 0}
+.kalla{font-size:13px;opacity:.85}
+
+/* ---------- hud ---------- */
+#hud{
+  display:flex;align-items:center;gap:10px;
+  padding:8px 12px 8px max(88px,env(safe-area-inset-left));
+  background:#F4EADA;border-bottom:2px solid #E2D3BC;
+}
+#hud button{
+  min-height:44px;min-width:44px;padding:0 14px;border-radius:12px;
+  border:2px solid #D9C7AA;background:#FFF9EE;font-weight:700;
+}
+#hud #nivaKnapp{font-size:16px}
+.prickar{display:flex;gap:6px;margin-left:auto}
+.prickar i{width:12px;height:12px;border-radius:50%;background:#DCCBB2;display:block}
+.prickar i.nu{background:var(--saffran);transform:scale(1.25)}
+.prickar i.gjord{background:var(--grön)}
+.stjarna{display:flex;align-items:center;gap:4px;font-weight:800;font-size:20px;color:#8A6A1E}
+.stjarna span:first-child{color:var(--guld);font-size:22px}
+
+/* ---------- spel ---------- */
+#spel{flex:1;display:flex;flex-direction:column;min-height:0;padding:0 10px 8px}
+.fraga{
+  margin:20px auto 4px;max-width:52em;text-align:center;font-size:clamp(16px,2.2vw,22px);
+  font-weight:600;min-height:2.4em;
+}
+#scen{position:relative;flex:1;min-height:0}
+#duk{display:block;width:100%;height:100%}
+#zoner{position:absolute;inset:0;display:flex;pointer-events:none}
+#zoner .zon{
+  pointer-events:auto;background:transparent;border:0;padding:0;
+  border-radius:18px;transition:background .12s;
+}
+#zoner .zon:focus-visible{outline:4px solid var(--blå);outline-offset:-6px}
+#zoner .zon.felval{background:rgba(210,85,63,.16)}
+.svar{display:flex;align-items:center;gap:10px;width:100%;min-height:64px;max-width:52em;margin:0 auto}
+#svarText{margin:0;font-size:clamp(15px,1.9vw,19px);color:var(--dämpad)}
+#svarText.ratt{color:var(--grön);font-weight:600}
+.kotte{width:72px;height:72px;flex:0 0 auto}
+.kotte svg{width:100%;height:100%;display:block}
+.kotte.liten{width:52px;height:52px}
+.kotte.hopp{animation:hopp .5s ease}
+@keyframes hopp{0%,100%{transform:translateY(0)}40%{transform:translateY(-10px)}}
+
+/* ---------- nivåruta ---------- */
+#ruta{
+  position:fixed;inset:0;z-index:20;background:var(--papper);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  padding:24px;text-align:center;
+}
+#rutaText{max-width:30em;margin:0;font-size:clamp(18px,2.6vw,26px);font-weight:700}
+.siffra{margin:0;color:var(--dämpad);font-size:18px}
+#rutaKnapp{
+  min-height:76px;min-width:76px;border-radius:50%;border:0;background:var(--saffran);
+  color:#fff;font-size:30px;box-shadow:0 6px 0 #A9662A;
+}
+#rutaKnapp:active{transform:translateY(3px);box-shadow:0 3px 0 #A9662A}
+
+@media (max-height:520px){
+  .sa-spelar{display:none}
+  #startskarm{gap:8px;padding-top:12px;padding-bottom:12px}
+  .kotte{width:56px;height:56px}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+}

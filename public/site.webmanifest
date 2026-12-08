@@ -1,0 +1,16 @@
+{
+  "name": "Tempelporten – hinduism och buddhism, åk 4–6",
+  "short_name": "Tempelporten",
+  "description": "Tempelporten för åk 4–6: sortera föremål och tecken till hinduismens tempel, buddhismens tempel eller båda.",
+  "lang": "sv",
+  "start_url": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#FBF6EC",
+  "theme_color": "#FBF6EC",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
