@@ -539,6 +539,7 @@ function startaBild(tyst) {
   $('#fragText').textContent = u.q;
   $('#svarText').textContent = '';
   $('#svarText').className = '';
+  $('#nastarad').hidden = true;
   const kk = $('#kotte');
   kk.innerHTML = kotten('tanker');
   kk.className = 'kotte liten';
@@ -582,7 +583,7 @@ function tryck(zon) {
     skicka('round_done', Math.round(((S.niva * 5 + S.i + 1) / D.ANTAL) * 100));
     visaPrickar();
     smutsig = true;
-    setTimeout(function () { if (S.klar) stegaVidare(); }, 2600);
+    visaNasta();
     return;
   }
   S.fel += 1;
@@ -603,7 +604,14 @@ function tryck(zon) {
   Array.prototype.forEach.call(document.querySelectorAll('.zon'), function (x) { x.disabled = true; });
   visaPrickar();
   smutsig = true;
-  setTimeout(function () { if (S.klar) stegaVidare(); }, 3000);
+  visaNasta();
+}
+
+/* Nästa: rösten får läsa klart förklaringen tills barnet trycker. Ingen klocka går vidare. */
+function visaNasta() {
+  $('#nastarad').hidden = false;
+  layout();
+  $('#nasta').scrollIntoView({ block: 'nearest' });
 }
 
 function stegaVidare() {
@@ -653,6 +661,11 @@ function init() {
     this.setAttribute('aria-pressed', S.ljud ? 'true' : 'false');
     this.setAttribute('aria-label', S.ljud ? 'Stäng av ljudet' : 'Sätt på ljudet');
     if (!S.ljud) { if (window.__rostStopp) window.__rostStopp(); skicka('sound_off'); }
+  });
+  $('#nasta').addEventListener('click', function () {
+    if (!S.klar) return;
+    if (window.__rostStopp) window.__rostStopp();
+    stegaVidare();
   });
   $('#rutaKnapp').addEventListener('click', function () {
     const sista = S.niva === D.nivaer.length - 1;
