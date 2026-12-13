@@ -63,7 +63,7 @@ button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
   font-weight:600;min-height:2.4em;
 }
 #scen{position:relative;flex:1;min-height:0}
-#duk{display:block;width:100%;height:100%}
+#duk{display:block;position:absolute;inset:0;width:100%;height:100%}
 #zoner{position:absolute;inset:0;display:flex;pointer-events:none}
 #zoner .zon{
   pointer-events:auto;background:transparent;border:0;padding:0;

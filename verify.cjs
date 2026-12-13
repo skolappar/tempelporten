@@ -12,10 +12,10 @@ function fel_(m) { fel.push(m); }
 
 /* 1. facit: bild -> hinduism | buddhism | bada */
 const FACIT = {
-  diya: 'hinduism', ko: 'hinduism', holi: 'hinduism', ganga: 'hinduism', pujafat: 'hinduism',
+  diya: 'hinduism', ko: 'hinduism', treudd: 'hinduism', tiggarskal: 'buddhism', holi: 'hinduism', ganga: 'hinduism', pujafat: 'hinduism',
   dharmahjul: 'buddhism', stupa: 'buddhism', bodhitrad: 'buddhism',
   bonflaggor: 'buddhism', meditationskudde: 'buddhism',
-  lotus: 'bada', mandala: 'bada', radband: 'bada', rokelse: 'bada', klocka: 'bada'
+  lotus: 'bada', mandala: 'bada', radband: 'bada'
 };
 
 const sedda = {};

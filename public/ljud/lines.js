@@ -47,11 +47,5 @@ window.__ROST = {
  "Mandalan finns i båda religionerna. Den hjälper den som ber att samla tankarna.": "dd732af335",
  "Ett radband med många pärlor, som man låter glida mellan fingrarna medan man upprepar ord. Var hör det hemma?": "3f40351f46",
  "Rätt! Radbandet, malan, används i båda. Man räknar sina upprepningar på pärlorna, oftast hundraåtta stycken, och det finns hos hinduer och buddhister.": "5062b594b6",
- "Radbandet finns i båda. Man räknar sina upprepningar på pärlorna.": "f133a7142a",
- "En pinne som glöder och sprider rök med doft i templet. Var hör den hemma?": "5df5e4a1e7",
- "Rätt! Rökelse bränns i båda religionerna. Röken bär bönen uppåt, och doften markerar att platsen är helig – i hinduiska tempel och i buddhistiska salar.": "889788a5fd",
- "Rökelsen finns i båda. Röken bär bönen uppåt.": "d2814cbbeb",
- "En stor malmklocka som ringer när man går in i templet. Var hör klockan hemma?": "6c36b0e9ee",
- "Rätt! Tempelklockan finns i båda. Man ringer i den när man kommer in, och tonen markerar att man lämnar vardagen och går in i ett heligt rum.": "4311bfd0a2",
- "Tempelklockan finns i båda. Man ringer för att markera att man går in i templet.": "52f29ed4da"
+ "Radbandet finns i båda. Man räknar sina upprepningar på pärlorna.": "f133a7142a", "Ett spjut med tre spetsar, som guden Shiva håller i handen. Var hör det hemma?": "2ac213746b", "Rätt! Treudden, trishula, är guden Shivas tecken. De tre spetsarna brukar förklaras som skapelse, bevarande och förstörelse.": "75c1565699", "Treudden hör till hinduismen. Den är guden Shivas tecken.": "2937d50977", "En enkel skål som munkar bär när de går runt på morgonen och får mat av människor. Var hör den hemma?": "4cc135abc2", "Rätt! Buddhistiska munkar äger nästan ingenting. På morgonen går de runt med skålen, och människor ger dem mat. Det kallas allmosor.": "55dc8ae3cc", "Tiggarskålen hör till buddhismen. Munkarna får sin mat i den.": "00f8087fbf"
 };

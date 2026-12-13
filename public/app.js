@@ -47,7 +47,8 @@ function layout() {
 
 function text(t, x, y, storlek, farg, justering, vikt) {
   ctx.fillStyle = farg || '#2C2A26';
-  ctx.font = (vikt || 700) + ' ' + Math.round(storlek) + 'px system-ui, sans-serif';
+  /* never smaller than 12 px, so the labels can be read on a phone too */
+  ctx.font = (vikt || 700) + ' ' + Math.round(Math.max(12, storlek)) + 'px system-ui, sans-serif';
   ctx.textAlign = justering || 'center';
   ctx.textBaseline = 'middle';
   ctx.fillText(t, x, y);
@@ -175,7 +176,8 @@ function ritaHus(zon, x, w, h, markerad) {
   if (zon === 'hinduism') ritaHindu(x, 0, w, h);
   else if (zon === 'buddhism') ritaBuddha(x, 0, w, h);
   else ritaBada(x, 0, w, h);
-  text(D.ZONNAMN[zon], x + w / 2, h * 0.945, Math.max(15, Math.min(26, h * 0.075)), '#3E4A42');
+  /* capped by the zone's width: with three houses on a phone the names ran into each other */
+  text(D.ZONNAMN[zon], x + w / 2, h * 0.945, Math.max(12, Math.min(26, h * 0.075, w * 0.16)), '#3E4A42');
 }
 
 /* ---------- föremålen ---------- */
@@ -388,41 +390,47 @@ function radband(x, y, s) {
   ctx.strokeStyle = '#A6532F'; ctx.lineWidth = Math.max(2, s * 0.025);
   ctx.beginPath(); ctx.moveTo(x, y + s * 0.30); ctx.lineTo(x, y + s * 0.44); ctx.stroke();
 }
-function rokelse(x, y, s) {
-  ctx.strokeStyle = '#8A6A3E'; ctx.lineWidth = Math.max(3, s * 0.04);
-  ctx.beginPath(); ctx.moveTo(x, y + s * 0.34); ctx.lineTo(x + s * 0.10, y - s * 0.20); ctx.stroke();
-  ctx.fillStyle = '#E07A2C';
-  ctx.beginPath(); ctx.arc(x + s * 0.10, y - s * 0.22, s * 0.032, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = 'rgba(140,130,120,0.55)'; ctx.lineWidth = Math.max(3, s * 0.04); ctx.lineCap = 'round';
-  for (let k = 0; k < 3; k++) {
-    ctx.beginPath();
-    ctx.moveTo(x + s * 0.10, y - s * 0.28 - k * s * 0.02);
-    ctx.bezierCurveTo(x + s * (0.26 + k * 0.05), y - s * 0.40, x - s * (0.10 + k * 0.04), y - s * 0.48, x + s * 0.06, y - s * 0.62);
-    ctx.stroke();
-  }
-  /* hållare */
-  ctx.fillStyle = '#C9A87A';
-  ctx.beginPath(); ctx.ellipse(x - s * 0.02, y + s * 0.36, s * 0.14, s * 0.05, 0, 0, Math.PI * 2); ctx.fill();
-}
-function klocka(x, y, s) {
-  ctx.fillStyle = '#C9A227'; ctx.strokeStyle = '#8A6A1E'; ctx.lineWidth = 2.5;
+function treudd(x, y, s) {
+  /* trishula: a staff with three points */
+  ctx.strokeStyle = '#4A4540'; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.lineWidth = Math.max(3.5, s * 0.06);
+  ctx.beginPath(); ctx.moveTo(x, y + s * 0.44); ctx.lineTo(x, y - s * 0.40); ctx.stroke();
   ctx.beginPath();
-  ctx.moveTo(x - s * 0.24, y + s * 0.18);
-  ctx.quadraticCurveTo(x - s * 0.22, y - s * 0.26, x, y - s * 0.30);
-  ctx.quadraticCurveTo(x + s * 0.22, y - s * 0.26, x + s * 0.24, y + s * 0.18);
-  ctx.closePath(); ctx.fill(); ctx.stroke();
-  ctx.fillStyle = '#E8C25A';
-  ctx.beginPath(); ctx.ellipse(x, y + s * 0.18, s * 0.24, s * 0.06, 0, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
-  ctx.strokeStyle = '#8A6A1E'; ctx.lineWidth = Math.max(3, s * 0.035);
-  ctx.beginPath(); ctx.moveTo(x, y + s * 0.20); ctx.lineTo(x, y + s * 0.34); ctx.stroke();
-  ctx.fillStyle = '#8A6A1E';
-  ctx.beginPath(); ctx.arc(x, y + s * 0.36, s * 0.045, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = '#E8C25A';
-  ctx.beginPath(); ctx.arc(x, y - s * 0.33, s * 0.05, 0, Math.PI * 2); ctx.fill();
+  ctx.moveTo(x - s * 0.20, y - s * 0.34);
+  ctx.quadraticCurveTo(x - s * 0.20, y - s * 0.08, x, y - s * 0.08);
+  ctx.quadraticCurveTo(x + s * 0.20, y - s * 0.08, x + s * 0.20, y - s * 0.34);
+  ctx.stroke();
+  ctx.fillStyle = '#4A4540';
+  [[-0.20, -0.34], [0, -0.40], [0.20, -0.34]].forEach(function (p) {
+    ctx.beginPath();
+    ctx.moveTo(x + p[0] * s - s * 0.045, y + p[1] * s + s * 0.02);
+    ctx.lineTo(x + p[0] * s, y + p[1] * s - s * 0.10);
+    ctx.lineTo(x + p[0] * s + s * 0.045, y + p[1] * s + s * 0.02);
+    ctx.closePath(); ctx.fill();
+  });
+  /* a small drum and a band, as on Shiva's trident */
+  ctx.fillStyle = '#C9453D';
+  ctx.fillRect(x - s * 0.05, y + s * 0.02, s * 0.10, s * 0.07);
+}
+function tiggarskal(x, y, s) {
+  /* a monk's alms bowl with its lid, on a cloth */
+  ctx.fillStyle = '#C9772E';
+  ctx.beginPath(); ctx.ellipse(x, y + s * 0.30, s * 0.40, s * 0.08, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#3A3330';
+  ctx.beginPath();
+  ctx.moveTo(x - s * 0.30, y - s * 0.02);
+  ctx.bezierCurveTo(x - s * 0.32, y + s * 0.28, x + s * 0.32, y + s * 0.28, x + s * 0.30, y - s * 0.02);
+  ctx.closePath(); ctx.fill();
+  ctx.fillStyle = '#56504B';
+  ctx.beginPath(); ctx.ellipse(x, y - s * 0.03, s * 0.31, s * 0.07, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = '#3A3330';
+  ctx.beginPath(); ctx.ellipse(x, y - s * 0.08, s * 0.24, s * 0.06, 0, Math.PI, 0); ctx.fill();
+  ctx.beginPath(); ctx.arc(x, y - s * 0.15, s * 0.035, 0, Math.PI * 2); ctx.fill();
 }
 const BILD = { diya: diya, dharmahjul: dharmahjul, ko: ko, stupa: stupa, bodhitrad: bodhitrad,
   holi: holi, bonflaggor: bonflaggor, ganga: ganga, meditationskudde: meditationskudde,
-  pujafat: pujafat, lotus: lotus, mandala: mandala, radband: radband, rokelse: rokelse, klocka: klocka };
+  pujafat: pujafat, lotus: lotus, mandala: mandala, radband: radband,
+  treudd: treudd, tiggarskal: tiggarskal };
 
 function ritaForemål(namn, x, y, s) {
   if (BILD[namn]) BILD[namn](x, y, s);
@@ -466,7 +474,9 @@ function rita(w, h) {
       const yy = h * (0.90 + k * 0.024);
       ctx.beginPath(); ctx.moveTo(kx - w * 0.125 + k * w * 0.008, yy); ctx.lineTo(kx + w * 0.125 - k * w * 0.008, yy); ctx.stroke();
     }
-    ritaForemål(u.bild, kx, h * 0.845, Math.min(h * 0.30, w * 0.13));
+    /* with three houses the middle house's name sits right above the basket: a smaller item lower down keeps it readable */
+    if (zoner.length === 3) ritaForemål(u.bild, kx, h * 0.905, Math.min(h * 0.19, w * 0.12));
+    else ritaForemål(u.bild, kx, h * 0.845, Math.min(h * 0.30, w * 0.13));
   } else {
     const t = Math.min(1, (performance.now() - S.flyg.t0) / 520);
     const e = t < 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t;
@@ -548,9 +558,10 @@ function tryck(zon) {
     const r = scen.getBoundingClientRect();
     const zoner = niva().zoner, k = zoner.indexOf(zon);
     const zonB = r.width / zoner.length;
-    S.flyg = { t0: performance.now(), x0: r.width * 0.5, y0: r.height * 0.845,
+    const tre = zoner.length === 3;
+    S.flyg = { t0: performance.now(), x0: r.width * 0.5, y0: r.height * (tre ? 0.905 : 0.845),
       x1: k * zonB + zonB / 2, y1: r.height * 0.30,
-      s0: Math.min(r.height * 0.30, r.width * 0.13), s1: Math.min(r.height * 0.16, r.width * 0.07) };
+      s0: tre ? Math.min(r.height * 0.19, r.width * 0.12) : Math.min(r.height * 0.30, r.width * 0.13), s1: Math.min(r.height * 0.16, r.width * 0.07) };
     S.puls = zon;
     $('#svarText').textContent = u.bra;
     $('#svarText').className = 'ratt';

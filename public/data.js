@@ -71,22 +71,22 @@
           q: 'En lotusblomma som öppnar sig ur gyttja och står på vatten. Var hör den hemma?',
           bra: 'Rätt! Lotusen finns i båda religionerna. Den öppnar sig ur gyttja och blir ren, och därför står den för renhet och uppvaknande – hos hinduer och hos buddhister.',
           fel2: 'Lotusen finns i båda. Den står för renhet, för att den blommar ur gyttja.' },
+        { bild: 'treudd', ratt: 'hinduism',
+          q: 'Ett spjut med tre spetsar, som guden Shiva håller i handen. Var hör det hemma?',
+          bra: 'Rätt! Treudden, trishula, är guden Shivas tecken. De tre spetsarna brukar förklaras som skapelse, bevarande och förstörelse.',
+          fel2: 'Treudden hör till hinduismen. Den är guden Shivas tecken.' },
         { bild: 'mandala', ratt: 'bada',
           q: 'En rund bild av ringar och mönster som hjälper den som ber att samla tankarna. Var hör den hemma?',
           bra: 'Rätt! Mandalan finns i båda. Hinduer ritar den som en bild av världen, och buddhistiska munkar bygger stora mandalas av färgad sand som sedan förstörs.',
           fel2: 'Mandalan finns i båda religionerna. Den hjälper den som ber att samla tankarna.' },
+        { bild: 'tiggarskal', ratt: 'buddhism',
+          q: 'En enkel skål som munkar bär när de går runt på morgonen och får mat av människor. Var hör den hemma?',
+          bra: 'Rätt! Buddhistiska munkar äger nästan ingenting. På morgonen går de runt med skålen, och människor ger dem mat. Det kallas allmosor.',
+          fel2: 'Tiggarskålen hör till buddhismen. Munkarna får sin mat i den.' },
         { bild: 'radband', ratt: 'bada',
           q: 'Ett radband med många pärlor, som man låter glida mellan fingrarna medan man upprepar ord. Var hör det hemma?',
           bra: 'Rätt! Radbandet, malan, används i båda. Man räknar sina upprepningar på pärlorna, oftast hundraåtta stycken, och det finns hos hinduer och buddhister.',
-          fel2: 'Radbandet finns i båda. Man räknar sina upprepningar på pärlorna.' },
-        { bild: 'rokelse', ratt: 'bada',
-          q: 'En pinne som glöder och sprider rök med doft i templet. Var hör den hemma?',
-          bra: 'Rätt! Rökelse bränns i båda religionerna. Röken bär bönen uppåt, och doften markerar att platsen är helig – i hinduiska tempel och i buddhistiska salar.',
-          fel2: 'Rökelsen finns i båda. Röken bär bönen uppåt.' },
-        { bild: 'klocka', ratt: 'bada',
-          q: 'En stor malmklocka som ringer när man går in i templet. Var hör klockan hemma?',
-          bra: 'Rätt! Tempelklockan finns i båda. Man ringer i den när man kommer in, och tonen markerar att man lämnar vardagen och går in i ett heligt rum.',
-          fel2: 'Tempelklockan finns i båda. Man ringer för att markera att man går in i templet.' }
+          fel2: 'Radbandet finns i båda. Man räknar sina upprepningar på pärlorna.' }
       ]
     }
   ];

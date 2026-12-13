@@ -38,8 +38,8 @@ Religionskunskap åk 4–6, Lgr22 **RE.4-6.1.4** och **RE.4-6.1.5**.
 
 ## Innehåll
 3 nivåer × 5 föremål. Nivå 1 två hus (diya, dharmahjul, ko, stupa, bodhiträd). Nivå 2 två hus
-(Holi, bönflaggor, Ganges, meditationskudde, puja-bricka). Nivå 3 tre hus (lotus, mandala, radband,
-rökelse, tempelklocka — allt finns i båda traditionerna).
+(Holi, bönflaggor, Ganges, meditationskudde, puja-bricka). Nivå 3 tre hus (lotus, mandala, radband finns i båda
+traditionerna; treudd hör till hinduismen, tiggarskål till buddhismen – svaret är inte alltid "båda").
 
 ## Filer
 - `public/index.html`, `styles.css`, `app.js` — appen. Allt ritas i kod på en canvas.
